@@ -1,0 +1,203 @@
+# LEAD MIMAROPA - PYDOID 3 VERSION (FIXED NO ERROR)
+import http.server
+import socketserver
+
+# ALL WEBSITE CODE WRAPPED PROPERLY
+HTML_CONTENT = """
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LEAD MIMAROPA | United to Serve, Lead, and Empower the Youth</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2E7D32',
+                        secondary: '#1565C0',
+                        accent: '#8D6E63',
+                        light: '#F8F9FA',
+                        gold: '#FFC107',
+                        dark: '#212121'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto { content-visibility: auto; }
+            .text-shadow { text-shadow: 2px 2px 4px rgba(0,0,0,0.4); }
+            .bg-lead-pattern {
+                background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1518156677740-4c65a1e92e62?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+                background-size: cover;
+                background-position: center;
+                background-attachment: fixed;
+            }
+            .card-hover { transition: all 0.3s ease; }
+            .card-hover:hover { transform: translateY(-8px); }
+        }
+    </style>
+</head>
+<body class="font-sans bg-light text-gray-800">
+
+    <!-- Navigation -->
+    <nav class="bg-primary/95 text-white shadow-lg fixed w-full z-50">
+        <div class="container mx-auto px-4 py-3 flex flex-wrap justify-between items-center">
+            <div class="flex items-center gap-2">
+                <i class="fa fa-tree text-gold text-2xl"></i>
+                <span class="text-xl font-bold">LEAD MIMAROPA</span>
+            </div>
+            <div class="flex gap-4 flex-wrap text-sm">
+                <a href="#home" class="hover:text-gold">Home</a>
+                <a href="#about" class="hover:text-gold">About</a>
+                <a href="#officers" class="hover:text-gold">Officers</a>
+                <a href="#purpose" class="hover:text-gold">Purpose</a>
+                <a href="#impact" class="hover:text-gold">Impact</a>
+                <a href="#projects" class="hover:text-gold">Projects</a>
+                <a href="#contact" class="hover:text-gold">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="home" class="bg-lead-pattern min-h-screen flex items-center pt-16">
+        <div class="container mx-auto px-4 py-20 text-white w-full">
+            <div class="max-w-4xl mx-auto text-center">
+                <h1 class="text-[clamp(1.8rem,5vw,3.5rem)] font-bold mb-4 text-shadow">
+                    UNITED TO SERVE, LEAD, AND EMPOWER THE YOUTH
+                </h1>
+                <p class="text-lg mb-6">
+                    Official Website of LEAD MIMAROPA – Region IV‑B <br>
+                    Uniting Student Leaders from Occidental Mindoro, Oriental Mindoro, Marinduque, Romblon, and Palawan
+                </p>
+                <a href="#about" class="bg-secondary hover:bg-secondary/90 px-6 py-3 rounded-lg font-semibold">
+                    Explore More <i class="fa fa-arrow-down ml-2"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Us -->
+    <section id="about" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-primary mb-10">About Us</h2>
+            
+            <div class="grid md:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h3 class="text-xl font-semibold text-secondary mb-3">LEAD Philippines National</h3>
+                    <p class="text-gray-700 mb-4 leading-relaxed">
+                        LEAD Philippines is the highest governing and central administrative body of the entire organization. It serves as the main headquarters, policy-making arm, and central leadership council that oversees, guides, and unifies all regional chapters nationwide. It sets all official rules, resolutions, standards, and guidelines — defining our structure, official titles, and core values to ensure consistency, professionalism, and unity across the nation.
+                    </p>
+                    <h3 class="text-xl font-semibold text-secondary mb-3">LEAD MIMAROPA</h3>
+                    <p class="text-gray-700 leading-relaxed">
+                        We are the official regional chapter representing Region IV‑B. We are a unified body of student leaders, youth council officers, and advocates from public and private schools across the five provinces. Our mission is to bring together student voices, strengthen leadership competence, and turn ideas into meaningful action. We uphold professionalism, unity, and service, ensuring that the youth of MIMAROPA are heard, equipped, and capable of creating real, positive change.
+                    </p>
+                </div>
+                <div class="rounded-xl overflow-hidden shadow-xl">
+                    <img src="https://images.unsplash.com/photo-1596464716039-937825c112c3?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="MIMAROPA Islands" class="w-full h-auto">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Officers Section -->
+    <section id="officers" class="py-16 bg-light">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center text-primary mb-10">Regional Officers & Directors</h2>
+
+            <!-- Regional Top Leadership -->
+            <div class="max-w-3xl mx-auto mb-12 text-center">
+                <h3 class="text-lg font-semibold text-secondary mb-4">REGIONAL EXECUTIVE BOARD</h3>
+                <div class="grid md:grid-cols-2 gap-6">
+                    <div class="bg-white p-5 rounded-xl shadow-lg card-hover">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" class="w-24 h-24 rounded-full object-cover mx-auto mb-3 border-4 border-primary">
+                        <h4 class="font-bold text-lg">Mark Angelo Delos Santos</h4>
+                        <p class="text-primary font-semibold">Regional Chairperson</p>
+                    </div>
+                    <div class="bg-white p-5 rounded-xl shadow-lg card-hover">
+                        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" class="w-24 h-24 rounded-full object-cover mx-auto mb-3 border-4 border-primary">
+                        <h4 class="font-bold text-lg">Jhanine Mae Tria</h4>
+                        <p class="text-primary font-semibold">Regional Vice Chairperson</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Department Directors -->
+            <h3 class="text-lg font-semibold text-secondary text-center mb-4">DEPARTMENT DIRECTORS (HEADS)</h3>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                <div class="bg-white p-4 rounded-xl shadow-lg card-hover text-center">
+                    <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" class="w-20 h-20 rounded-full object-cover mx-auto mb-2 border-4 border-secondary">
+                    <h4 class="font-bold">Miguel "Migs" Sabino</h4>
+                    <p class="text-sm text-gray-600">Director of Membership & Internal Affairs</p>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl shadow-lg card-hover text-center">
+                    <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" class="w-20 h-20 rounded-full object-cover mx-auto mb-2 border-4 border-secondary">
+                    <h4 class="font-bold">John Carl S. Comendador</h4>
+                    <p class="text-sm text-gray-600">Deputy National Director for Internal Affairs</p>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl shadow-lg card-hover text-center">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" class="w-20 h-20 rounded-full object-cover mx-auto mb-2 border-4 border-secondary">
+                    <h4 class="font-bold">John Rey Galicia</h4>
+                    <p class="text-sm text-gray-600">Director of Programs & Projects</p>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl shadow-lg card-hover text-center">
+                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" class="w-20 h-20 rounded-full object-cover mx-auto mb-2 border-4 border-secondary">
+                    <h4 class="font-bold">Angelica Joy Bercenilla</h4>
+                    <p class="text-sm text-gray-600">Director of Communications & Advocacy</p>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl shadow-lg card-hover text-center">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" class="w-20 h-20 rounded-full object-cover mx-auto mb-2 border-4 border-secondary">
+                    <h4 class="font-bold">Princess Dianne Llanes</h4>
+                    <p class="text-sm text-gray-600">Director of Finance & Resource Management</p>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl shadow-lg card-hover text-center">
+                    <img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" class="w-20 h-20 rounded-full object-cover mx-auto mb-2 border-4 border-secondary">
+                    <h4 class="font-bold">Christian Jay Abad</h4>
+                    <p class="text-sm text-gray-600">Director of Research & Policy</p>
+                </div>
+
+                <div class="bg-white p-4 rounded-xl shadow-lg card-hover text-center">
+                    <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?ixlib=rb-4.0.3&auto=format&fit=crop&w=200&q=80" class="w-20 h-20 rounded-full object-cover mx-auto mb-2 border-4 border-secondary">
+                    <h4 class="font-bold">Mary Rose Villanueva</h4>
+                    <p class="text-sm text-gray-600">Director of Cultural & Student Welfare</p>
+                </div>
+            </div>
+
+            <!-- Provincial Coordinators -->
+            <h3 class="text-lg font-semibold text-secondary text-center mb-4">PROVINCIAL COORDINATORS</h3>
+            <div class="grid md:grid-cols-2 lg:grid-cols-5 gap-4">
+                <div class="bg-white p-3 rounded-lg shadow text-center card-hover">
+                    <img src="https://images.unsplash.com/photo-1531891437581-4fd1567104a8?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" class="w-16 h-16 rounded-full object-cover mx-auto mb-1">
+                    <h5 class="font-bold text-sm">Joshua De Guzman</h5>
+                    <p class="text-xs text-gray-600">Occidental Mindoro</p>
+                </div>
+                <div class="bg-white p-3 rounded-lg shadow text-center card-hover">
+                    <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" class="w-16 h-16 rounded-full object-cover mx-auto mb-1">
+                    <h5 class="font-bold text-sm">Kyla Mae De Leon</h5>
+                    <p class="text-xs text-gray-600">Oriental Mindoro</p>
+                </div>
+                <div class="bg-white p-3 rounded-lg shadow text-center card-hover">
+                    <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" class="w-16 h-16 rounded-full object-cover mx-auto mb-1">
+                    <h5 class="font-bold text-sm">Mark Anthony Reyes</h5>
+                    <p class="text-xs text-gray-600">Marinduque</p>
+                </div>
+                <div class="bg-white p-3 rounded-lg shadow text-center card-hover">
+                    <img src="https://images.unsplash.com/photo-1517841905240-4c65a1e92e62?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&q=80" class="w-16 h-16 rounded-full object-cover mx-auto mb-1">
+                    <h5 class="font-bold text-sm">Rica Mae Fabregas</h5>
+                    <p class="text-xs text-gray-600">Romblon</p>
+                </div>
+                <div class
+  
